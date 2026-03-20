@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mental Health Quiz</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .quiz-container {
+      background: #f5f0fa;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      margin: auto;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .question {
+      margin-bottom: 20px;
+    }
+
+    button {
+      display: block;
+      margin: 8px auto;
+      padding: 10px;
+      border: none;
+      background-color: #6c3baa;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 80%;
+    }
+
+    button:hover {
+      background-color: #4b2780;
+    }
+
+    #result {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+  <h2>Quick Mental Health Awareness Quiz</h2>
+
+  <div class="question">
+    <p>1. What percentage of prisoners have a mental health condition?</p>
+    <button onclick="checkAnswer(this, false)">Around 10%</button>
+    <button onclick="checkAnswer(this, true)">Over 50%</button>
+    <button onclick="checkAnswer(this, false)">Less than 25%</button>
+  </div>
+
+  <div class="question">
+    <p>2. What is the main focus of Headspace?</p>
+    <button onclick="checkAnswer(this, true)">Early intervention and education</button>
+    <button onclick="checkAnswer(this, false)">Only medication</button>
+    <button onclick="checkAnswer(this, false)">Punishment systems</button>
+  </div>
+
+  <div class="question">
+    <p>3. What does mental health literacy mean?</p>
+    <button onclick="checkAnswer(this, true)">Understanding mental health and how to seek help</button>
+    <button onclick="checkAnswer(this, false)">Diagnosing illnesses</button>
+    <button onclick="checkAnswer(this, false)">Ignoring symptoms</button>
+  </div>
+
+  <div class="question">
+    <p>4. Why is early intervention important?</p>
+    <button onclick="checkAnswer(this, true)">Prevents conditions from worsening</button>
+    <button onclick="checkAnswer(this, false)">It isn’t important</button>
+    <button onclick="checkAnswer(this, false)">Only helps physical health</button>
+  </div>
+
+  <div class="question">
+    <p>5. Which SDG is most related to Headspace education programs?</p>
+    <button onclick="checkAnswer(this, true)">SDG 4 – Quality Education</button>
+    <button onclick="checkAnswer(this, false)">SDG 2 – Zero Hunger</button>
+    <button onclick="checkAnswer(this, false)">SDG 15 – Life on Land</button>
+  </div>
+
+  <p id="result"></p>
+</div>
+
+<script>
+let score = 0;
+let answered = 0;
+
+function checkAnswer(button, correct) {
+  if (button.classList.contains("clicked")) return;
+
+  button.classList.add("clicked");
+  answered++;
+
+  if (correct) {
+    score++;
+    button.style.backgroundColor = "green";
+  } else {
+    button.style.backgroundColor = "red";
+  }
+
+  if (answered === 5) {
+    document.getElementById("result").innerText =
+      "You got " + score + "/5 correct. " +
+      (score >= 4 ? "Great awareness!" : "There's more to learn — Headspace helps build these skills.");
+  }
+}
+</script>
+
+</body>
+</html>
